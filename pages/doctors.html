@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Doctors — MediCare Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div id="loader" class="page-loader">
+  <div class="loader-inner"><div class="loader-pulse"></div><p>MediCare Pro</p></div>
+</div>
+
+<div id="navbar-placeholder"></div>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="page-header-content">
+    <div class="section-badge scroll-fade" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;margin:0 auto var(--spacing-md);display:inline-flex;">👨‍⚕️ Find Specialists</div>
+    <h1 class="page-title scroll-up">Our Expert Doctors</h1>
+    <p class="page-subtitle scroll-up delay-100">500+ verified specialists across 15 medical disciplines. Book an appointment today.</p>
+    <ul class="breadcrumb scroll-up delay-200">
+      <li><a href="../index.html">Home</a></li>
+      <li>Doctors</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section style="padding:var(--spacing-4xl) 0;background:var(--bg-secondary);">
+  <div class="container">
+
+    <!-- Filter + Search Bar -->
+    <div class="filter-bar scroll-fade">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="doctorSearch" placeholder="Search by name, specialty, hospital...">
+      </div>
+      <select class="form-control" id="availabilityFilter" style="width:auto;border-radius:var(--radius-full);padding:.6rem 2.5rem .6rem 1rem;">
+        <option value="all">All Availability</option>
+        <option value="available">Available Today</option>
+        <option value="busy">Fully Booked</option>
+      </select>
+      <select class="form-control" id="feeFilter" style="width:auto;border-radius:var(--radius-full);padding:.6rem 2.5rem .6rem 1rem;">
+        <option value="all">Any Fee</option>
+        <option value="low">Under ₹1,000</option>
+        <option value="mid">₹1,000 – ₹1,500</option>
+        <option value="high">Above ₹1,500</option>
+      </select>
+      <span id="doctorCount" style="margin-left:auto;font-size:.875rem;color:var(--text-secondary);white-space:nowrap;font-weight:500;">9 Doctors</span>
+    </div>
+
+    <!-- Specialty Filter -->
+    <div id="specialtyFilter" class="d-flex flex-wrap gap-sm mb-2xl scroll-fade" style="margin-bottom:var(--spacing-2xl);"></div>
+
+    <!-- Doctors Grid -->
+    <div class="d-grid grid-cols-3 gap-xl" id="doctorsGrid">
+      <!-- Rendered by JS -->
+      <div class="skeleton-doctor-card"><div class="skeleton-top"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-line xshort"></div></div></div>
+      <div class="skeleton-doctor-card"><div class="skeleton-top"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-line xshort"></div></div></div>
+      <div class="skeleton-doctor-card"><div class="skeleton-top"></div><div class="skeleton-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-line xshort"></div></div></div>
+    </div>
+
+    <!-- Load More -->
+    <div style="text-align:center;margin-top:var(--spacing-3xl);">
+      <button class="btn btn-secondary btn-lg" id="loadMoreBtn" onclick="showToast('All doctors are loaded!','info')">Load More Doctors</button>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section style="padding:var(--spacing-4xl) 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge scroll-fade">🏆 Why MediCare Pro</div>
+      <h2 class="section-title scroll-up">Why Patients <span>Choose Us</span></h2>
+    </div>
+    <div class="d-grid grid-cols-4 gap-xl">
+      <div class="info-card scroll-up"><div class="info-card-icon">✅</div><h4>Verified Doctors</h4><p>Every doctor is background-checked and board-certified before joining our platform.</p></div>
+      <div class="info-card scroll-up delay-100"><div class="info-card-icon">⚡</div><h4>Instant Booking</h4><p>Book appointments in under 60 seconds with real-time slot availability.</p></div>
+      <div class="info-card scroll-up delay-200"><div class="info-card-icon">💰</div><h4>Best Prices</h4><p>Transparent consultation fees with no hidden charges or cancellation fees.</p></div>
+      <div class="info-card scroll-up delay-300"><div class="info-card-icon">🔒</div><h4>Private & Secure</h4><p>Your health data is encrypted and protected with enterprise-grade security.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<div id="toast-container" class="toast-container"></div>
+<button class="fab" id="back-to-top" style="display:none;">↑</button>
+
+<!-- Doctor Detail Modal -->
+<div class="modal-overlay" id="doctorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Doctor Profile</h3>
+      <button class="modal-close" onclick="closeModal('doctorModal')">✕</button>
+    </div>
+    <div class="modal-body"></div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/doctors.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  // Extended filters (availability + fee)
+  document.addEventListener('DOMContentLoaded', () => {
+    const avail = document.getElementById('availabilityFilter');
+    const fee = document.getElementById('feeFilter');
+    const countEl = document.getElementById('doctorCount');
+
+    function extFilter() {
+      let list = window.DOCTORS ? [...DOCTORS] : [];
+      if (avail && avail.value === 'available') list = list.filter(d => d.available);
+      if (avail && avail.value === 'busy') list = list.filter(d => !d.available);
+      if (fee && fee.value === 'low') list = list.filter(d => d.fee < 1000);
+      if (fee && fee.value === 'mid') list = list.filter(d => d.fee >= 1000 && d.fee <= 1500);
+      if (fee && fee.value === 'high') list = list.filter(d => d.fee > 1500);
+      if (countEl) countEl.textContent = `${list.length} Doctor${list.length !== 1 ? 's' : ''}`;
+      window.renderDoctors && renderDoctors(list);
+    }
+
+    if (avail) avail.addEventListener('change', extFilter);
+    if (fee) fee.addEventListener('change', extFilter);
+  });
+</script>
+</body>
+</html>

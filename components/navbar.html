@@ -1,0 +1,66 @@
+<!-- =========================================================
+  NAVBAR COMPONENT — Reference Template
+  Injected dynamically via js/app.js into #navbar-placeholder
+  ========================================================= -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+
+    <!-- Brand / Logo -->
+    <a href="./index.html" class="navbar-brand">
+      <span>⚕️</span> MediCare Pro
+    </a>
+
+    <!-- Nav Links -->
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="./index.html" class="nav-link">Home</a></li>
+      <li><a href="./pages/doctors.html" class="nav-link">Doctors</a></li>
+      <li><a href="./pages/products.html" class="nav-link">Products</a></li>
+      <li><a href="./pages/appointments.html" class="nav-link">Appointments</a></li>
+      <li><a href="./pages/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="navbar-actions">
+
+      <!-- Global Search -->
+      <div class="navbar-search hide-mobile">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search doctors, products..." id="globalSearch" autocomplete="off">
+      </div>
+
+      <!-- Cart -->
+      <button class="btn btn-icon cart-btn" id="cartBtn" title="Cart">
+        🛒
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+
+      <!-- CTA -->
+      <a href="./pages/appointments.html" class="btn btn-primary btn-sm hide-mobile">Book Now</a>
+
+      <!-- Hamburger -->
+      <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!--
+  USAGE NOTES:
+  ─────────────────────────────────────────────────────────
+  • This file is a reference template only.
+  • The actual navbar HTML is generated as a JS template
+    literal inside js/app.js → getNavbarHTML()
+  • Path prefixes (ROOT) are computed at runtime based on
+    whether the current page is at root or inside /pages/.
+  • To modify the navbar:
+      1. Edit getNavbarHTML() in js/app.js
+      2. Update this file to stay in sync (documentation)
+  ─────────────────────────────────────────────────────────
+-->

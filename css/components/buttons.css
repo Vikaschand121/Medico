@@ -1,0 +1,151 @@
+/* ===== Button Component ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--spacing-sm);
+  padding: .75rem 1.5rem;
+  font-size: var(--font-base); font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  cursor: pointer; text-decoration: none;
+  transition: all var(--transition-base);
+  outline: none; letter-spacing: .3px; white-space: nowrap;
+  font-family: inherit;
+  line-height: 1;
+}
+.btn:disabled { opacity: .6; cursor: not-allowed; pointer-events: none; }
+
+/* ── Variants ── */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(0,102,204,.3);
+}
+.btn-primary:hover { box-shadow: 0 8px 25px rgba(0,102,204,.45); transform: translateY(-2px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+.btn-secondary:hover { background: var(--primary-blue); color: var(--white); transform: translateY(-2px); }
+
+.btn-teal {
+  background: var(--teal);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(0,168,168,.3);
+}
+.btn-teal:hover { background: var(--teal-dark); box-shadow: 0 8px 25px rgba(0,168,168,.4); transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.btn-ghost:hover { background: var(--bg-secondary); border-color: var(--primary-blue); color: var(--primary-blue); }
+
+.btn-white {
+  background: var(--white);
+  color: var(--primary-blue);
+  border-color: var(--white);
+}
+.btn-white:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-glass {
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255,255,255,.35);
+  color: var(--white);
+}
+.btn-glass:hover { background: rgba(255,255,255,.28); transform: translateY(-2px); }
+
+.btn-danger { background: var(--danger); color: var(--white); }
+.btn-danger:hover { background: #dc2626; transform: translateY(-2px); }
+
+.btn-success { background: var(--success); color: var(--white); }
+.btn-success:hover { background: #059669; transform: translateY(-2px); }
+
+.btn-outline-white {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,.5);
+}
+.btn-outline-white:hover { background: rgba(255,255,255,.15); border-color: var(--white); }
+
+/* ── Sizes ── */
+.btn-xs { padding: .3rem .75rem; font-size: var(--font-xs); }
+.btn-sm { padding: .5rem 1rem; font-size: var(--font-sm); }
+.btn-lg { padding: 1rem 2rem; font-size: var(--font-lg); }
+.btn-xl { padding: 1.25rem 2.5rem; font-size: var(--font-xl); }
+.btn-block { width: 100%; justify-content: center; }
+
+/* ── Icon Button ── */
+.btn-icon {
+  width: 44px; height: 44px; padding: 0;
+  border-radius: var(--radius-full);
+}
+.btn-icon-sm { width: 36px; height: 36px; padding: 0; border-radius: var(--radius-full); font-size: var(--font-sm); }
+
+/* ── Loading State ── */
+.btn.loading { position: relative; color: transparent !important; }
+.btn.loading::after {
+  content: ''; position: absolute;
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+/* ── Cart Button ── */
+.cart-btn { position: relative; }
+.cart-badge {
+  position: absolute; top: -8px; right: -8px;
+  background: var(--danger); color: var(--white);
+  border-radius: var(--radius-full);
+  width: 20px; height: 20px;
+  font-size: 10px; font-weight: var(--font-bold);
+  display: flex; align-items: center; justify-content: center;
+  animation: scaleIn .2s ease-out;
+}
+
+/* ── FAB ── */
+.fab {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 56px; height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  color: var(--white); border: none; cursor: pointer;
+  box-shadow: var(--shadow-xl);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 998; font-size: 1.25rem;
+  transition: all var(--transition-base);
+}
+.fab:hover { transform: scale(1.1); box-shadow: 0 12px 32px rgba(0,102,204,.4); }
+
+/* ── Quantity Control ── */
+.qty-control { display: flex; align-items: center; gap: var(--spacing-sm); }
+.qty-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary); cursor: pointer;
+  font-size: var(--font-base); color: var(--text-primary);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-fast);
+}
+.qty-btn:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
+.qty-value { font-weight: var(--font-semibold); min-width: 24px; text-align: center; }
+
+/* ── Pill Tag ── */
+.tag {
+  display: inline-flex; align-items: center;
+  padding: .25rem .75rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs); font-weight: var(--font-medium);
+  color: var(--text-secondary);
+}
+.tag-blue { background: var(--info-light); color: var(--primary-blue); }
+.tag-teal { background: rgba(0,168,168,.12); color: var(--teal); }
+.tag-success { background: var(--success-light); color: #059669; }
+.tag-warning { background: var(--warning-light); color: #d97706; }

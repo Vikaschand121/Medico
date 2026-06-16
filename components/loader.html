@@ -1,0 +1,57 @@
+<!-- =========================================================
+  PAGE LOADER COMPONENT — Reference Template
+  Include this as the FIRST element inside <body> on each page.
+  Controlled by js/app.js → initPageLoader()
+  ========================================================= -->
+
+<!--
+  USAGE:
+  ────────────────────────────────────────────────────────────
+  Paste this block as the first child of <body>:
+
+    <div id="loader" class="page-loader">
+      <div class="loader-inner">
+        <div class="loader-pulse"></div>
+        <p>MediCare Pro</p>
+      </div>
+    </div>
+
+  The loader auto-hides:
+    • When window 'load' event fires (all assets ready)
+    • After 2.5 seconds (hard fallback)
+
+  CSS is in css/style.css → .page-loader, .loader-inner, .loader-pulse
+  JS is in js/app.js     → initPageLoader()
+  ────────────────────────────────────────────────────────────
+-->
+
+<div id="loader" class="page-loader">
+  <div class="loader-inner">
+    <div class="loader-pulse"></div>
+    <p>MediCare Pro</p>
+  </div>
+</div>
+
+<!--
+  VARIANTS (optional):
+
+  Minimal text-only loader:
+  ─────────────────────────
+  <div id="loader" class="page-loader">
+    <div class="loader-inner">
+      <p style="font-size:2rem;font-weight:800;letter-spacing:4px;animation:pulse 1.5s ease-in-out infinite;">⚕️</p>
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  Progress bar variant:
+  ─────────────────────
+  <div id="loader" class="page-loader">
+    <div style="width:200px;">
+      <p style="color:white;text-align:center;margin-bottom:16px;font-weight:700;">MediCare Pro</p>
+      <div style="background:rgba(255,255,255,.2);border-radius:99px;height:4px;overflow:hidden;">
+        <div style="height:100%;background:white;animation:loading-bar 2s ease-in-out infinite;" id="loadBar"></div>
+      </div>
+    </div>
+  </div>
+-->

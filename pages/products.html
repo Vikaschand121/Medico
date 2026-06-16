@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Products — MediCare Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div id="loader" class="page-loader">
+  <div class="loader-inner"><div class="loader-pulse"></div><p>MediCare Pro</p></div>
+</div>
+
+<div id="navbar-placeholder"></div>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="page-header-content">
+    <div class="section-badge scroll-fade" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;margin:0 auto var(--spacing-md);display:inline-flex;">🛍️ Medical Store</div>
+    <h1 class="page-title scroll-up">Medical Products</h1>
+    <p class="page-subtitle scroll-up delay-100">Premium healthcare equipment and medicines delivered to your door.</p>
+    <ul class="breadcrumb scroll-up delay-200">
+      <li><a href="../index.html">Home</a></li>
+      <li>Products</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section style="padding:var(--spacing-4xl) 0;background:var(--bg-secondary);">
+  <div class="container">
+
+    <!-- Filter + Search Bar -->
+    <div class="filter-bar scroll-fade">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="productSearch" placeholder="Search products...">
+      </div>
+      <select class="form-control" id="sortSelect" style="width:auto;border-radius:var(--radius-full);padding:.6rem 2.5rem .6rem 1rem;">
+        <option value="default">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="reviews">Most Reviewed</option>
+      </select>
+      <span id="productCount" style="margin-left:auto;font-size:.875rem;color:var(--text-secondary);white-space:nowrap;font-weight:500;">12 Products</span>
+    </div>
+
+    <!-- Category Chips -->
+    <div id="categoryFilter" class="d-flex flex-wrap gap-sm scroll-fade" style="margin-bottom:var(--spacing-2xl);"></div>
+
+    <!-- Products Grid -->
+    <div class="d-grid grid-cols-4 gap-xl" id="productsGrid" style="align-items:start;">
+      <!-- Rendered by JS -->
+    </div>
+
+  </div>
+</section>
+
+<!-- Trust Badges -->
+<section style="padding:var(--spacing-3xl) 0;">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-center gap-xl">
+      <div style="text-align:center;flex:1;min-width:150px;">
+        <div style="font-size:2rem;margin-bottom:8px;">🚚</div>
+        <strong>Free Delivery</strong>
+        <p style="font-size:.8rem;color:var(--text-secondary);">On orders above ₹999</p>
+      </div>
+      <div style="text-align:center;flex:1;min-width:150px;">
+        <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+        <strong>100% Genuine</strong>
+        <p style="font-size:.8rem;color:var(--text-secondary);">Certified authentic products</p>
+      </div>
+      <div style="text-align:center;flex:1;min-width:150px;">
+        <div style="font-size:2rem;margin-bottom:8px;">🔄</div>
+        <strong>Easy Returns</strong>
+        <p style="font-size:.8rem;color:var(--text-secondary);">7-day hassle-free returns</p>
+      </div>
+      <div style="text-align:center;flex:1;min-width:150px;">
+        <div style="font-size:2rem;margin-bottom:8px;">🔒</div>
+        <strong>Secure Payment</strong>
+        <p style="font-size:.8rem;color:var(--text-secondary);">256-bit SSL encryption</p>
+      </div>
+      <div style="text-align:center;flex:1;min-width:150px;">
+        <div style="font-size:2rem;margin-bottom:8px;">🎧</div>
+        <strong>24/7 Support</strong>
+        <p style="font-size:.8rem;color:var(--text-secondary);">Always here to help</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<div id="toast-container" class="toast-container"></div>
+<button class="fab" id="back-to-top" style="display:none;">↑</button>
+
+<!-- Product Quick View Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Quick View</h3>
+      <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <div class="modal-body"></div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+</body>
+</html>
