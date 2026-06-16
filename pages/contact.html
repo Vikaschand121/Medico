@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — MediCare Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div id="loader" class="page-loader">
+  <div class="loader-inner"><div class="loader-pulse"></div><p>MediCare Pro</p></div>
+</div>
+
+<div id="navbar-placeholder"></div>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="page-header-content">
+    <div class="section-badge scroll-fade" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;margin:0 auto var(--spacing-md);display:inline-flex;">📞 Get in Touch</div>
+    <h1 class="page-title scroll-up">Contact Us</h1>
+    <p class="page-subtitle scroll-up delay-100">We're here 24/7 to answer your queries and support your healthcare journey.</p>
+    <ul class="breadcrumb scroll-up delay-200">
+      <li><a href="../index.html">Home</a></li>
+      <li>Contact</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact Info Cards -->
+<section style="padding:var(--spacing-4xl) 0;background:var(--bg-secondary);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--spacing-xl);margin-bottom:var(--spacing-4xl);">
+      <div class="info-card scroll-up">
+        <div class="info-card-icon">📍</div>
+        <h4>Our Location</h4>
+        <p>123 Health Avenue<br>Medical City, Mumbai<br>Maharashtra 400001</p>
+      </div>
+      <div class="info-card scroll-up delay-100">
+        <div class="info-card-icon">📞</div>
+        <h4>Phone Numbers</h4>
+        <p>General: +1 (800) 633-4227<br>Emergency: +91 98765 43210<br>WhatsApp: +91 99887 76655</p>
+      </div>
+      <div class="info-card scroll-up delay-200">
+        <div class="info-card-icon">✉️</div>
+        <h4>Email Addresses</h4>
+        <p>hello@medicarepro.com<br>support@medicarepro.com<br>doctors@medicarepro.com</p>
+      </div>
+      <div class="info-card scroll-up delay-300">
+        <div class="info-card-icon">🕐</div>
+        <h4>Working Hours</h4>
+        <p>Mon – Fri: 8AM – 8PM<br>Saturday: 9AM – 6PM<br>Emergency: 24/7</p>
+      </div>
+    </div>
+
+    <!-- Contact Form + Map -->
+    <div class="contact-grid">
+
+      <!-- Contact Form -->
+      <div class="form-card scroll-up">
+        <div class="form-card-header">
+          <div class="form-card-title">💬 Send Us a Message</div>
+          <div class="form-card-subtitle">We typically respond within 2 business hours.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="contactName" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-control" id="contactEmail" placeholder="john@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" id="contactPhone" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <select class="form-control" id="contactDept">
+              <option>General Enquiry</option>
+              <option>Appointment Booking</option>
+              <option>Medical Emergency</option>
+              <option>Product Support</option>
+              <option>Billing / Payment</option>
+              <option>Doctor Registration</option>
+              <option>Partnership</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subject <span class="required">*</span></label>
+          <input type="text" class="form-control" id="contactSubject" placeholder="How can we help you?" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message <span class="required">*</span></label>
+          <textarea class="form-control" id="contactMessage" rows="5" placeholder="Describe your query in detail..." required></textarea>
+        </div>
+
+        <div class="form-check" style="margin-bottom:var(--spacing-xl);">
+          <input type="checkbox" class="form-check-input" id="contactConsent" required>
+          <label class="form-check-label" for="contactConsent">I consent to MediCare Pro storing my data for this enquiry as per the <a href="#" style="color:var(--primary-blue);">Privacy Policy</a>.</label>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" id="contactSubmitBtn" onclick="submitContact()">
+          📨 Send Message
+        </button>
+      </div>
+
+      <!-- Map + Info -->
+      <div class="scroll-up delay-200">
+        <div class="map-placeholder" style="margin-bottom:var(--spacing-xl);">
+          🗺️
+        </div>
+
+        <div style="background:var(--bg-primary);border-radius:var(--radius-2xl);padding:var(--spacing-xl);box-shadow:var(--shadow-md);border:1px solid var(--border-color);">
+          <h4 style="font-weight:700;margin-bottom:var(--spacing-lg);font-size:var(--font-lg);">🚌 Getting Here</h4>
+          <div style="display:flex;flex-direction:column;gap:var(--spacing-md);">
+            <div style="display:flex;gap:var(--spacing-md);align-items:start;">
+              <span style="font-size:1.5rem;flex-shrink:0;">🚇</span>
+              <div>
+                <strong style="font-size:.875rem;">By Metro</strong>
+                <p style="font-size:.8rem;color:var(--text-secondary);">Health City Metro Station (Blue Line) — 5 min walk from Exit 2.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--spacing-md);align-items:start;">
+              <span style="font-size:1.5rem;flex-shrink:0;">🚌</span>
+              <div>
+                <strong style="font-size:.875rem;">By Bus</strong>
+                <p style="font-size:.8rem;color:var(--text-secondary);">Routes 12, 45, 78 stop at MediCare Hospital Gate.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--spacing-md);align-items:start;">
+              <span style="font-size:1.5rem;flex-shrink:0;">🚗</span>
+              <div>
+                <strong style="font-size:.875rem;">By Car</strong>
+                <p style="font-size:.8rem;color:var(--text-secondary);">Free parking available in Basement 1 & 2. Enter from Health Avenue side gate.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Banner -->
+<section style="padding:var(--spacing-3xl) 0;background:linear-gradient(135deg,#dc2626,#b91c1c);">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--spacing-xl);color:white;">
+      <div style="display:flex;align-items:center;gap:var(--spacing-xl);">
+        <span style="font-size:3rem;">🚨</span>
+        <div>
+          <h3 style="font-size:var(--font-2xl);font-weight:var(--font-bold);margin-bottom:4px;">Medical Emergency?</h3>
+          <p style="opacity:.9;font-size:var(--font-base);">Our emergency team is available 24 hours a day, 7 days a week.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--spacing-lg);align-items:center;flex-wrap:wrap;">
+        <a href="tel:+18006334227" class="btn btn-white btn-lg">📞 Call Emergency</a>
+        <a href="pages/appointments.html" class="btn btn-outline-white btn-lg">Book Urgent Visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Quick -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge scroll-fade">❓ FAQ</div>
+      <h2 class="section-title scroll-up">Quick <span>Answers</span></h2>
+    </div>
+    <div class="faq-list scroll-up">
+      <div class="faq-item">
+        <button class="faq-question">How quickly do you respond to messages? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">We respond to all general enquiries within 2 business hours. For urgent medical matters, please call our emergency line directly.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I schedule a visit to your facility? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Yes, you can walk in during working hours or book a scheduled visit through our Appointments page for guaranteed slot availability.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How do I join as a doctor on MediCare Pro? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">We welcome qualified medical professionals. Please email doctors@medicarepro.com with your credentials, license number, and a brief profile. Our onboarding team will reach out within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<div id="toast-container" class="toast-container"></div>
+<button class="fab" id="back-to-top" style="display:none;">↑</button>
+
+<script src="../js/app.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const subject = document.getElementById('contactSubject').value.trim();
+  const msg = document.getElementById('contactMessage').value.trim();
+  const consent = document.getElementById('contactConsent').checked;
+
+  if (!name || !email || !subject || !msg) {
+    showToast('Please fill in all required fields.', 'error');
+    return;
+  }
+  if (!consent) {
+    showToast('Please accept the privacy policy.', 'error');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showToast('Please enter a valid email address.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('contactSubmitBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  setTimeout(() => {
+    btn.classList.remove('loading'); btn.disabled = false;
+    showToast(`Message sent, ${name}! We'll reply to ${email} soon.`, 'success', 'Message Sent! ✉️', 5000);
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactSubject').value = '';
+    document.getElementById('contactMessage').value = '';
+    document.getElementById('contactConsent').checked = false;
+  }, 1800);
+}
+</script>
+</body>
+</html>

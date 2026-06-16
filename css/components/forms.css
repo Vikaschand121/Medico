@@ -1,0 +1,179 @@
+/* ===== Forms Component ===== */
+
+.form-group { margin-bottom: var(--spacing-lg); }
+.form-label {
+  display: block;
+  font-size: var(--font-sm); font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+.form-label .required { color: var(--danger); margin-left: 2px; }
+
+/* ── Inputs ── */
+.form-control {
+  width: 100%;
+  padding: .75rem 1rem;
+  font-size: var(--font-base); font-family: inherit;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-lg);
+  outline: none;
+  transition: all var(--transition-fast);
+  line-height: 1.5;
+}
+.form-control:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(0,102,204,.12); }
+.form-control::placeholder { color: var(--text-tertiary); }
+.form-control:disabled { opacity: .6; cursor: not-allowed; background: var(--bg-secondary); }
+.form-control.is-valid { border-color: var(--success); }
+.form-control.is-valid:focus { box-shadow: 0 0 0 3px rgba(16,185,129,.12); }
+.form-control.is-invalid { border-color: var(--danger); }
+.form-control.is-invalid:focus { box-shadow: 0 0 0 3px rgba(239,68,68,.12); }
+
+/* ── Textarea ── */
+textarea.form-control { resize: vertical; min-height: 120px; }
+
+/* ── Select ── */
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M6 8L0 0h12z' fill='%236b7280'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* ── Input with icon ── */
+.form-icon-group { position: relative; }
+.form-icon-group .form-icon-left { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); font-size: 1rem; pointer-events: none; }
+.form-icon-group .form-icon-right { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); font-size: 1rem; cursor: pointer; }
+.form-icon-group .form-control { padding-left: 2.75rem; }
+.form-icon-group.right-icon .form-control { padding-right: 2.75rem; }
+
+/* ── Date / Time Input ── */
+input[type="date"].form-control,
+input[type="time"].form-control {
+  cursor: pointer;
+  color-scheme: light;
+}
+[data-theme="dark"] input[type="date"].form-control,
+[data-theme="dark"] input[type="time"].form-control {
+  color-scheme: dark;
+}
+
+/* ── Checkbox / Radio ── */
+.form-check { display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer; }
+.form-check-input {
+  width: 18px; height: 18px;
+  accent-color: var(--primary-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.form-check-label { font-size: var(--font-sm); color: var(--text-primary); cursor: pointer; }
+
+/* ── Toggle Switch ── */
+.toggle-switch { display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer; }
+.toggle-track {
+  width: 48px; height: 26px;
+  background: var(--gray-300);
+  border-radius: var(--radius-full);
+  position: relative;
+  transition: background var(--transition-base);
+}
+.toggle-track::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: left var(--transition-base);
+}
+.toggle-input:checked + .toggle-track { background: var(--primary-blue); }
+.toggle-input:checked + .toggle-track::after { left: 25px; }
+.toggle-input { display: none; }
+
+/* ── Range Slider ── */
+input[type="range"].form-range {
+  width: 100%; height: 6px;
+  appearance: none;
+  background: var(--gray-200);
+  border-radius: var(--radius-full);
+  outline: none; cursor: pointer;
+}
+input[type="range"].form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--primary-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── File Input ── */
+.file-drop {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center; cursor: pointer;
+  transition: all var(--transition-base);
+  background: var(--bg-secondary);
+}
+.file-drop:hover { border-color: var(--primary-blue); background: rgba(0,102,204,.03); }
+.file-drop-icon { font-size: 2.5rem; margin-bottom: var(--spacing-md); }
+.file-drop-text { font-size: var(--font-sm); color: var(--text-secondary); }
+.file-drop-text strong { color: var(--primary-blue); }
+
+/* ── Search Input ── */
+.search-input-wrapper {
+  position: relative;
+}
+.search-input-wrapper .form-control { padding-left: 2.75rem; border-radius: var(--radius-full); }
+.search-input-wrapper::before {
+  content: '🔍'; position: absolute;
+  left: 1rem; top: 50%; transform: translateY(-50%);
+  font-size: .9rem; pointer-events: none;
+}
+
+/* ── Form Row (grid layout) ── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); }
+.form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-row.cols-1 { grid-template-columns: 1fr; }
+
+/* ── Helper Text ── */
+.form-hint { font-size: var(--font-xs); color: var(--text-tertiary); margin-top: var(--spacing-xs); }
+.form-error { font-size: var(--font-xs); color: var(--danger); margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs); }
+.form-success-msg { font-size: var(--font-xs); color: var(--success); margin-top: var(--spacing-xs); }
+
+/* ── Form Fieldset ── */
+.form-fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+.form-legend {
+  font-size: var(--font-sm); font-weight: var(--font-bold);
+  color: var(--primary-blue);
+  padding: 0 var(--spacing-sm);
+  background: var(--bg-primary);
+}
+
+/* ── Card Form (card style container) ── */
+.form-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+.form-card-header { margin-bottom: var(--spacing-xl); }
+.form-card-title { font-size: var(--font-2xl); font-weight: var(--font-bold); margin-bottom: var(--spacing-sm); }
+.form-card-subtitle { font-size: var(--font-sm); color: var(--text-secondary); }
+
+/* ── Input Count ── */
+.input-counter { position: relative; }
+.input-counter .char-count { position: absolute; right: var(--spacing-sm); bottom: var(--spacing-sm); font-size: var(--font-xs); color: var(--text-tertiary); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .form-row.cols-3 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment — MediCare Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/forms.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div id="loader" class="page-loader">
+  <div class="loader-inner"><div class="loader-pulse"></div><p>MediCare Pro</p></div>
+</div>
+
+<div id="navbar-placeholder"></div>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="page-header-content">
+    <div class="section-badge scroll-fade" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;margin:0 auto var(--spacing-md);display:inline-flex;">📅 Booking</div>
+    <h1 class="page-title scroll-up">Book an Appointment</h1>
+    <p class="page-subtitle scroll-up delay-100">Simple, fast, and secure appointment booking in 4 easy steps.</p>
+    <ul class="breadcrumb scroll-up delay-200">
+      <li><a href="../index.html">Home</a></li>
+      <li>Appointments</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Booking Wizard -->
+<section class="appointment-section">
+  <div class="container">
+    <div class="appointment-container">
+
+      <!-- Steps Progress -->
+      <div class="steps-bar scroll-fade">
+        <div class="step-item active" id="stepItem1">
+          <div class="step-num">1</div>
+          <div class="step-lbl">Doctor</div>
+        </div>
+        <div class="step-item" id="stepItem2">
+          <div class="step-num">2</div>
+          <div class="step-lbl">Schedule</div>
+        </div>
+        <div class="step-item" id="stepItem3">
+          <div class="step-num">3</div>
+          <div class="step-lbl">Patient Info</div>
+        </div>
+        <div class="step-item" id="stepItem4">
+          <div class="step-num">4</div>
+          <div class="step-lbl">Confirm</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Select Doctor -->
+      <div class="form-card step-content active" id="step1">
+        <div class="form-card-header">
+          <div class="form-card-title">Choose Your Doctor</div>
+          <div class="form-card-subtitle">Select a specialty and pick your preferred specialist.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Specialization <span class="required">*</span></label>
+          <select class="form-control" id="specialtySelect" onchange="filterDoctorsBySpecialty()">
+            <option value="">-- Select Specialty --</option>
+            <option>Cardiologist</option>
+            <option>Neurologist</option>
+            <option>Pediatrician</option>
+            <option>Orthopedic</option>
+            <option>Dermatologist</option>
+            <option>Gastroenterologist</option>
+            <option>Gynecologist</option>
+            <option>Psychiatrist</option>
+            <option>Ophthalmologist</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Consultation Type <span class="required">*</span></label>
+          <div class="consult-options" id="consultOptions">
+            <div class="consult-option selected" data-type="online" onclick="selectConsult(this,'Online')">
+              <div class="consult-icon">💻</div>
+              <h4>Online / Video Call</h4>
+              <p>Consult from home via secure video link. Quick & convenient.</p>
+            </div>
+            <div class="consult-option" data-type="in-person" onclick="selectConsult(this,'In-Person')">
+              <div class="consult-icon">🏥</div>
+              <h4>In-Person Visit</h4>
+              <p>Visit the hospital/clinic for a face-to-face consultation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Doctor <span class="required">*</span></label>
+          <div class="doc-selection-grid" id="docSelectionGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:24px;">
+          <button class="btn btn-primary btn-lg" onclick="goToStep(2)">Next: Choose Schedule →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Date & Time -->
+      <div class="form-card step-content" id="step2">
+        <div class="form-card-header">
+          <div class="form-card-title">Choose Date & Time</div>
+          <div class="form-card-subtitle">Pick your preferred appointment date and time slot.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Appointment Date <span class="required">*</span></label>
+            <input type="date" class="form-control" id="appointmentDate" min="">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Session</label>
+            <select class="form-control" id="sessionSelect">
+              <option value="morning">Morning (9AM – 12PM)</option>
+              <option value="afternoon">Afternoon (12PM – 5PM)</option>
+              <option value="evening">Evening (5PM – 8PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Available Time Slots <span class="required">*</span></label>
+          <div class="time-slots" id="timeSlots">
+            <div class="time-slot" onclick="selectSlot(this)">9:00 AM</div>
+            <div class="time-slot" onclick="selectSlot(this)">10:00 AM</div>
+            <div class="time-slot" onclick="selectSlot(this)">11:00 AM</div>
+            <div class="time-slot unavailable" title="Booked">12:00 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">1:00 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">2:00 PM</div>
+            <div class="time-slot unavailable" title="Booked">3:00 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">4:00 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">5:00 PM</div>
+            <div class="time-slot unavailable" title="Booked">6:00 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">7:00 PM</div>
+            <div class="time-slot" onclick="selectSlot(this)">8:00 PM</div>
+          </div>
+          <p class="form-hint" style="margin-top:8px;">
+            <span style="display:inline-block;width:12px;height:12px;border:1.5px solid var(--primary-blue);border-radius:3px;vertical-align:middle;margin-right:4px;"></span> Available &nbsp;
+            <span style="display:inline-block;width:12px;height:12px;background:var(--bg-tertiary);border-radius:3px;vertical-align:middle;margin-right:4px;opacity:.4;border:1.5px dashed var(--border-color);"></span> Booked
+          </p>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:space-between;margin-top:24px;">
+          <button class="btn btn-ghost btn-lg" onclick="goToStep(1)">← Back</button>
+          <button class="btn btn-primary btn-lg" onclick="goToStep(3)">Next: Patient Info →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Patient Info -->
+      <div class="form-card step-content" id="step3">
+        <div class="form-card-header">
+          <div class="form-card-title">Patient Information</div>
+          <div class="form-card-subtitle">Please provide accurate details for the consultation.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="patientName" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age <span class="required">*</span></label>
+            <input type="number" class="form-control" id="patientAge" placeholder="25" min="1" max="120" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-control" id="patientEmail" placeholder="john@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-control" id="patientPhone" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-control" id="patientGender">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select class="form-control" id="patientBlood">
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Chief Complaint / Symptoms <span class="required">*</span></label>
+          <textarea class="form-control" id="patientSymptoms" rows="3" placeholder="Describe your symptoms or reason for visit..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Existing Medical Conditions</label>
+          <input type="text" class="form-control" id="patientHistory" placeholder="e.g. Diabetes, Hypertension (leave blank if none)">
+        </div>
+
+        <div class="form-check" style="margin-bottom:16px;">
+          <input type="checkbox" class="form-check-input" id="termsCheck" required>
+          <label class="form-check-label" for="termsCheck">I agree to the <a href="#" style="color:var(--primary-blue);">Terms of Service</a> and <a href="#" style="color:var(--primary-blue);">Privacy Policy</a></label>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:space-between;margin-top:24px;">
+          <button class="btn btn-ghost btn-lg" onclick="goToStep(2)">← Back</button>
+          <button class="btn btn-primary btn-lg" onclick="goToStep(4)">Review & Confirm →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirmation -->
+      <div class="form-card step-content" id="step4">
+        <div class="form-card-header">
+          <div class="form-card-title">Review & Confirm</div>
+          <div class="form-card-subtitle">Please review your appointment details before confirming.</div>
+        </div>
+
+        <div class="confirm-box">
+          <div class="confirm-icon">📋</div>
+          <h3 style="font-weight:700;font-size:1.25rem;margin-bottom:8px;">Appointment Summary</h3>
+          <p style="color:var(--text-secondary);font-size:.875rem;">Please verify all details are correct.</p>
+          <div class="confirm-details" id="confirmDetails">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <div style="background:var(--info-light);border-radius:var(--radius-xl);padding:16px;margin-top:20px;display:flex;gap:12px;align-items:start;">
+          <span style="font-size:1.25rem;">ℹ️</span>
+          <div>
+            <strong style="font-size:.875rem;">Confirmation via Email</strong>
+            <p style="font-size:.8rem;color:var(--text-secondary);margin-top:4px;">A confirmation link and appointment details will be sent to your email address within 2 minutes.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:space-between;margin-top:24px;">
+          <button class="btn btn-ghost btn-lg" onclick="goToStep(3)">← Back</button>
+          <button class="btn btn-primary btn-lg" id="confirmBookingBtn" onclick="confirmBooking()">✅ Confirm Appointment</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<div id="toast-container" class="toast-container"></div>
+<button class="fab" id="back-to-top" style="display:none;">↑</button>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="text-align:center;max-width:480px;">
+    <div style="font-size:5rem;margin-bottom:16px;animation:heartbeat 1.3s ease-in-out infinite;">🎉</div>
+    <h2 style="font-weight:800;font-size:1.75rem;margin-bottom:8px;">Appointment Confirmed!</h2>
+    <p style="color:var(--text-secondary);margin-bottom:24px;">Your appointment has been successfully booked. Check your email for the confirmation details and joining link.</p>
+    <div style="background:var(--bg-secondary);border-radius:16px;padding:20px;margin-bottom:24px;" id="successDetails"></div>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <a href="../index.html" class="btn btn-ghost">Go Home</a>
+      <a href="doctors.html" class="btn btn-primary">Book Another</a>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/doctors.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+// Booking wizard state
+const booking = { doctor: null, specialty: '', consultType: 'Online', date: '', time: '', patient: {} };
+
+// Set min date to today
+document.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('appointmentDate');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
+  renderDocSelectionGrid(window.DOCTORS || []);
+
+  // Pre-select from URL
+  const params = new URLSearchParams(window.location.search);
+  const docId = params.get('doctor');
+  if (docId && window.DOCTORS) {
+    const doc = DOCTORS.find(d => d.id === +docId);
+    if (doc) {
+      booking.doctor = doc;
+      const sp = document.getElementById('specialtySelect');
+      if (sp) sp.value = doc.specialty;
+      setTimeout(() => renderDocSelectionGrid([doc]), 200);
+    }
+  }
+});
+
+function renderDocSelectionGrid(docs) {
+  const grid = document.getElementById('docSelectionGrid');
+  if (!grid || !docs) return;
+  grid.innerHTML = (docs.length ? docs : (window.DOCTORS || [])).map(d => `
+    <div class="doc-select-card ${booking.doctor && booking.doctor.id === d.id ? 'selected' : ''}" onclick="selectDoc(${d.id})">
+      <div class="doc-select-avatar">${d.image}</div>
+      <div class="doc-select-name">${d.name}</div>
+      <div class="doc-select-spec">${d.specialty}</div>
+      <div style="font-size:.7rem;color:var(--primary-blue);margin-top:4px;">★ ${d.rating}</div>
+    </div>`).join('');
+}
+
+function filterDoctorsBySpecialty() {
+  const val = document.getElementById('specialtySelect').value;
+  const filtered = val ? (window.DOCTORS || []).filter(d => d.specialty === val) : (window.DOCTORS || []);
+  renderDocSelectionGrid(filtered);
+}
+
+function selectDoc(id) {
+  booking.doctor = (window.DOCTORS || []).find(d => d.id === id);
+  document.querySelectorAll('.doc-select-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+
+function selectSlot(el) {
+  if (el.classList.contains('unavailable')) return;
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  booking.time = el.textContent.trim();
+}
+
+function selectConsult(el, type) {
+  document.querySelectorAll('.consult-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  booking.consultType = type;
+}
+
+function goToStep(n) {
+  // Validate current step
+  if (n === 2 && !booking.doctor) {
+    showToast('Please select a doctor first.', 'warning');
+    return;
+  }
+  if (n === 3) {
+    const date = document.getElementById('appointmentDate').value;
+    if (!date) { showToast('Please select a date.', 'warning'); return; }
+    if (!booking.time) { showToast('Please select a time slot.', 'warning'); return; }
+    booking.date = date;
+  }
+  if (n === 4) {
+    const name = document.getElementById('patientName').value;
+    const email = document.getElementById('patientEmail').value;
+    const phone = document.getElementById('patientPhone').value;
+    const symptoms = document.getElementById('patientSymptoms').value;
+    const terms = document.getElementById('termsCheck').checked;
+    if (!name || !email || !phone || !symptoms) { showToast('Please fill all required fields.', 'warning'); return; }
+    if (!terms) { showToast('Please agree to the Terms of Service.', 'warning'); return; }
+    booking.patient = { name, email, phone, age: document.getElementById('patientAge').value, gender: document.getElementById('patientGender').value, symptoms };
+    populateConfirmation();
+  }
+
+  // Update UI
+  for (let i = 1; i <= 4; i++) {
+    const step = document.getElementById(`step${i}`);
+    const item = document.getElementById(`stepItem${i}`);
+    if (step) step.classList.toggle('active', i === n);
+    if (item) {
+      item.classList.remove('active', 'done');
+      if (i < n) item.classList.add('done');
+      else if (i === n) item.classList.add('active');
+    }
+  }
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+function populateConfirmation() {
+  const el = document.getElementById('confirmDetails');
+  if (!el) return;
+  const doc = booking.doctor;
+  el.innerHTML = `
+    <div class="confirm-row"><span>Doctor</span><span>${doc ? doc.name : 'Not selected'}</span></div>
+    <div class="confirm-row"><span>Specialty</span><span>${doc ? doc.specialty : '—'}</span></div>
+    <div class="confirm-row"><span>Consultation</span><span>${booking.consultType}</span></div>
+    <div class="confirm-row"><span>Date</span><span>${booking.date}</span></div>
+    <div class="confirm-row"><span>Time</span><span>${booking.time}</span></div>
+    <div class="confirm-row"><span>Patient</span><span>${booking.patient.name}</span></div>
+    <div class="confirm-row"><span>Fee</span><span style="color:var(--primary-blue);font-weight:700;">₹${doc ? doc.fee.toLocaleString() : '—'}</span></div>`;
+}
+
+function confirmBooking() {
+  const btn = document.getElementById('confirmBookingBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+  setTimeout(() => {
+    btn.classList.remove('loading'); btn.disabled = false;
+    const overlay = document.getElementById('successModal');
+    const details = document.getElementById('successDetails');
+    if (details && booking.doctor) {
+      details.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:8px;text-align:left;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);font-size:.875rem;">Doctor</span><strong>${booking.doctor.name}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);font-size:.875rem;">Date & Time</span><strong>${booking.date} at ${booking.time}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);font-size:.875rem;">Type</span><strong>${booking.consultType}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);font-size:.875rem;">Booking ID</span><strong>#MC${Math.floor(Math.random()*90000+10000)}</strong></div>
+        </div>`;
+    }
+    if (overlay) overlay.classList.add('active');
+  }, 2000);
+}
+
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+});
+</script>
+</body>
+</html>
